@@ -75,7 +75,7 @@ export default function PrivacyPolicy() {
               Google Drive 心情記錄備份（Android）
             </h2>
             <p>
-              Android 版的 Premium 訂閱者可以授權 SeriesTrend 使用 Google Drive
+              Android 版的 Premium 使用者可以授權 SeriesTrend 使用 Google Drive
               備份及還原心情記錄。Google 會將備份儲存在您授權的 Google 帳戶中，使用專供
               SeriesTrend 存取的資料夾。<code>drive.appdata</code>{" "}
               權限僅允許 SeriesTrend 存取該資料夾。這個資料夾不會顯示在 Drive

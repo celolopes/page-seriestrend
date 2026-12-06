@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
               Mood log backup in Google Drive (Android)
             </h2>
             <p>
-              On Android, Premium subscribers can authorize SeriesTrend to use
+              On Android, users with Premium can authorize SeriesTrend to use
               Google Drive to back up and restore their mood logs. Google
               stores the copies in the private SeriesTrend app data folder in the
               Google Account you authorized. The <code>drive.appdata</code>{" "}

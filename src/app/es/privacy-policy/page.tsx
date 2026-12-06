@@ -101,7 +101,7 @@ export default function PrivacyPolicy() {
               Copia de seguridad de registros de estado de ánimo en Google Drive (Android)
             </h2>
             <p>
-              En Android, quienes tengan una suscripción Premium pueden autorizar
+              En Android, quienes tengan acceso Premium pueden autorizar
               a SeriesTrend a usar Google Drive para respaldar y restaurar sus
               registros de estado de ánimo. Google almacena las copias en la
               carpeta privada de datos de SeriesTrend en la Cuenta de Google
