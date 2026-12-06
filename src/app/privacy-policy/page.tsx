@@ -103,7 +103,7 @@ export default function PrivacyPolicy() {
               Backup de registros de humor no Google Drive (Android)
             </h2>
             <p>
-              No Android, assinantes Premium podem autorizar o SeriesTrend a usar o
+              No Android, usuários com Premium podem autorizar o SeriesTrend a usar o
               Google Drive para fazer backup e restaurar seus registros de humor.
               O Google armazena as cópias na área privada de dados do
               SeriesTrend na Conta do Google que você autorizou. A permissão{" "}
