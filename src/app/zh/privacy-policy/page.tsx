@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="pt-28 pb-16 min-h-screen">
+    <main lang="zh-Hant" className="pt-28 pb-16 min-h-screen">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white shadow-sm p-8 rounded-lg text-gray-800">
           <Link
@@ -37,14 +37,12 @@ export default function PrivacyPolicy() {
               App 時收集、使用、披露及保護您的資訊。
             </p>
             <p>
-              使用
-              SeriesTrend，即表示您同意依本政策收集和使用資訊。我們收集的個人資訊僅用於提供和改進本
-              App。我們不會將您的資訊用於本政策所述以外的用途，也不會與任何人分享。
+              使用 SeriesTrend 即表示您同意我們依本政策收集和使用資訊。我們收集的個人資訊僅用於提供及改善本 App。除本隱私政策所述的情況外，我們不會使用您的資訊，也不會與任何人分享您的資訊。
             </p>
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">我們收集的資訊</h2>
             <p>
-              為了讓您獲得更好的使用體驗，我們可能會收集某些可識別個人身份的資訊，包括但不限於：
+              為了改善您使用本 App 的體驗，我們可能收集的資訊包括但不限於下列類別。
             </p>
             <h3 className="text-xl font-semibold mt-6 mb-3">帳戶資訊</h3>
             <p>
@@ -76,33 +74,24 @@ export default function PrivacyPolicy() {
             </h2>
             <p>
               Android 版的 Premium 使用者可以授權 SeriesTrend 使用 Google Drive
-              備份及還原心情記錄。Google 會將備份儲存在您授權的 Google 帳戶中，使用專供
-              SeriesTrend 存取的資料夾。<code>drive.appdata</code>{" "}
-              權限僅允許 SeriesTrend 存取該資料夾。這個資料夾不會顯示在 Drive
-              的一般檔案清單中。
+              備份及還原心情記錄。Google 會把備份存放在您授權的 Google 帳戶中專供
+              SeriesTrend 使用的私人應用程式資料夾內。<code>drive.appdata</code>{" "}
+              權限僅允許 SeriesTrend 存取該資料夾。這個資料夾不會顯示在 Drive 的一般檔案清單中。
             </p>
             <p>
-              備份可能包含心情與其強度、影集和集數的識別碼及標題、日期、您選擇的
-              同伴及場所類別、標籤和備註。場所欄位使用您選擇的類別，不會收集 GPS 座標。
-              備份亦可能包含來源平台、備份版本，以及適用時用來識別相關 Trakt
-              帳戶的資訊。
+              備份可能包含心情及其強度、影集和各集的識別碼與標題、日期、您選擇的同伴及場所類別、標籤和備註。場所欄位使用您選擇的類別，不會收集 GPS 座標。備份也可能包含來源平台、備份版本，以及相關 Trakt 帳戶的參照資訊（如適用）。
             </p>
             <p>
-              取得授權後，您每次儲存記錄的變更時，App 都會排程自動更新備份。
-              啟動此功能時，App 可以自動還原記錄，並會先嘗試使用最新的歷史版本。
-              如果無法使用該版本，則會嘗試使用目前的備份副本。
+              取得授權後，您每次儲存記錄的變更時，App 都會排程自動更新備份。啟動此功能時，App 可以自動還原記錄，並會先嘗試使用最新的歷史版本。如果無法使用該版本，則會嘗試使用目前的備份副本。
             </p>
             <h3 className="text-xl font-semibold mt-6 mb-3">
               備份保留方式
             </h3>
             <p>
-              SeriesTrend 會儲存目前的備份，並嘗試保留最近的 10 個歷史版本。
-              清除舊版本時可能失敗，因此 Drive 可能保留更多版本。App 並未設定
-              備份副本的到期時間。
+              SeriesTrend 會儲存目前的備份，並嘗試保留最近的 10 個歷史版本。清除舊版本時可能失敗，因此 Drive 可能保留更多版本。App 並未設定備份副本的到期時間。
             </p>
             <p>
-              登出帳戶或清除裝置上的資料不會刪除 Drive 中的備份。在裝置上刪除
-              的記錄可能仍保留於先前的版本，並在還原備份時重新出現。
+              登出帳戶或清除裝置上的資料不會刪除 Drive 中的備份。在裝置上刪除的記錄可能仍保留於先前的版本，並在還原備份時重新出現。
             </p>
             <h3 className="text-xl font-semibold mt-6 mb-3">
               如何刪除備份或撤銷存取權
@@ -127,8 +116,7 @@ export default function PrivacyPolicy() {
               >
                 Google 帳戶的連結設定
               </a>
-              中撤銷存取權。撤銷後，SeriesTrend 將無法存取 Drive。若要移除已有的
-              備份，請使用 Drive 的刪除功能。如果刪除後存取權仍然有效，SeriesTrend
+              中撤銷存取權。撤銷後，SeriesTrend 將無法存取 Drive。若要移除已有的備份，請使用 Drive 的刪除功能。如果刪除後存取權仍然有效，SeriesTrend
               可能會建立新的備份。
             </p>
 
@@ -150,7 +138,7 @@ export default function PrivacyPolicy() {
               資訊的分享與披露
             </h2>
             <p>
-              我們不會將您的個人資訊出售或出租給第三方。我們僅在以下情況下分享您的資訊：
+              我們不會將您的個人資訊出售或出租給第三方。在下列情況下，我們可能會分享您的資訊。
             </p>
             <h3 className="text-xl font-semibold mt-6 mb-3">服務供應商</h3>
             <p>
@@ -173,34 +161,33 @@ export default function PrivacyPolicy() {
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">廣告與分析</h2>
             <p>
-              我們可能會使用第三方服務進行廣告和數據分析，如 Google Analytics
-              及廣告工具。這些服務可能會收集您的裝置發送的資訊，包括瀏覽的頁面和在
-              App 內的互動。欲了解 Google 如何收集和處理數據，請參閱：
+              我們可能會使用第三方服務進行廣告投放和資料分析，例如 Google Analytics
+              和廣告工具。這些服務可能會收集您的裝置傳送的資訊，包括您瀏覽的頁面及在本
+              App 內的互動。如要瞭解 Google 如何收集及處理資料，請參閱{" "}
               <a
                 href="https://policies.google.com/privacy"
                 className="text-accent hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://policies.google.com/privacy
+                Google 隱私權政策
               </a>
               。
             </p>
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">兒童隱私</h2>
             <p>
-              我們的 App 並非針對 13 歲以下兒童設計。我們不會有意識地收集 13
-              歲以下兒童的個人資訊。如果您是家長或監護人，並知悉您的孩子向我們提供了個人資訊，請與我們聯繫，以便我們採取必要措施。
+              本 App 並非以未滿 13 歲的人士為對象。我們不會刻意收集可識別未滿 13 歲兒童身分的個人資訊。如果您是家長或監護人，並得知您的孩子曾向我們提供個人資訊，請與我們聯絡，以便我們採取必要措施。
             </p>
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">您的權利與選擇</h2>
-            <p>您對您的個人資訊擁有以下權利：</p>
+            <p>您對個人資訊享有的權利包括下列各項。</p>
             <ul className="list-disc pl-5 mt-2 mb-4 space-y-2">
               <li>存取、更正或刪除您的個人資訊；</li>
               <li>隨時撤回您的同意；</li>
               <li>選擇不接收行銷資訊；</li>
               <li>要求限制處理您的資訊；</li>
-              <li>要求資料可攜性。</li>
+              <li>請求行使您的資料可攜權。</li>
             </ul>
             <p>若要行使這些權利，請使用下方提供的聯絡資訊與我們聯繫。若要管理
               Drive 中的備份，請參閱
@@ -214,8 +201,7 @@ export default function PrivacyPolicy() {
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">隱私政策的變更</h2>
             <p>
-              我們可能會不時更新本隱私政策。若有變更，我們會在本頁面發布新政策，若屬重大變更，將提供更明顯的通知（如電子郵件或
-              App 內通知）。
+              我們可能會不時更新本隱私政策。如有任何變更，我們會在本頁面發布新版隱私政策以通知您。如有重大變更，我們還會以更醒目的方式通知您，例如寄送電子郵件或在 App 內發送通知。
             </p>
             <p>
               建議您定期查閱本隱私政策以了解最新變更。政策變更自發布於本頁面時生效。
@@ -233,7 +219,7 @@ export default function PrivacyPolicy() {
                   href="/zh/contact"
                   className="text-accent hover:underline"
                 >
-                  聯絡我們
+                  開啟聯絡表單
                 </Link>
               </li>
             </ul>

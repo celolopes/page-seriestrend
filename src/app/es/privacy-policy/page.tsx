@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="pt-28 pb-16 min-h-screen">
+    <main lang="es" className="pt-28 pb-16 min-h-screen">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white shadow-sm p-8 rounded-lg text-gray-800">
           <Link
@@ -23,8 +23,7 @@ export default function PrivacyPolicy() {
           </Link>
 
           <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center">
-            <span className="text-accent">SeriesTrend</span> Política de
-            Privacidad
+            Política de Privacidad de <span className="text-accent">SeriesTrend</span>
           </h1>
 
           <div className="prose prose-lg max-w-none">
@@ -51,9 +50,8 @@ export default function PrivacyPolicy() {
               Información que Recopilamos
             </h2>
             <p>
-              Para ofrecerte una mejor experiencia al usar nuestra App, podemos
-              recopilar cierta información personal identificable, incluyendo
-              pero no limitado a:
+              Para mejorar tu experiencia con la App, podemos recopilar, entre
+              otros, los siguientes tipos de información.
             </p>
             <h3 className="text-xl font-semibold mt-6 mb-3">
               Información de la Cuenta
@@ -216,7 +214,7 @@ export default function PrivacyPolicy() {
             <p>
               Podemos compartir tu información con empresas y personas externas
               que nos ayudan a proporcionar, mantener y mejorar la App (como
-              proveedores de hosting, análisis de datos y atención al cliente).
+              proveedores de alojamiento web, análisis de datos y atención al cliente).
               Estos socios están sujetos a obligaciones contractuales de
               confidencialidad y seguridad.
             </p>
@@ -224,8 +222,8 @@ export default function PrivacyPolicy() {
               Requisitos Legales
             </h3>
             <p>
-              Podemos divulgar tu información si es requerido por ley,
-              regulación, proceso legal o solicitud gubernamental.
+              Podemos divulgar tu información si así lo exige una ley, un
+              reglamento, un procedimiento legal o una solicitud gubernamental.
             </p>
             <h3 className="text-xl font-semibold mt-6 mb-3">
               Protección de Derechos
@@ -266,15 +264,15 @@ export default function PrivacyPolicy() {
               de datos, como Google Analytics y herramientas publicitarias.
               Estos servicios pueden recopilar información enviada por tu
               dispositivo, incluidas las páginas visitadas e interacciones
-              dentro de la App. Para más información sobre cómo Google recopila
-              y procesa datos, visita:
+              dentro de la App. Para saber cómo Google recopila y procesa
+              datos, consulta la{" "}
               <a
                 href="https://policies.google.com/privacy"
                 className="text-accent hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://policies.google.com/privacy
+                Política de Privacidad de Google
               </a>
               .
             </p>
@@ -284,7 +282,7 @@ export default function PrivacyPolicy() {
             </h2>
             <p>
               Nuestra App no está dirigida a menores de 13 años. No recopilamos
-              conscientemente información personal identificable de niños
+              intencionadamente información personal que permita identificar a
               menores de 13 años. Si eres padre, madre o tutor y sabes que tu
               hijo nos ha proporcionado información personal, por favor
               contáctanos para que podamos tomar las medidas necesarias.
@@ -293,15 +291,18 @@ export default function PrivacyPolicy() {
             <h2 className="text-2xl font-semibold mt-8 mb-4">
               Tus Derechos y Opciones
             </h2>
-            <p>Tienes derechos sobre tu información personal, incluyendo:</p>
+            <p>
+              Tienes, entre otros, los siguientes derechos sobre tu información
+              personal.
+            </p>
             <ul className="list-disc pl-5 mt-2 mb-4 space-y-2">
-              <li>Acceder, corregir o eliminar tu información personal;</li>
-              <li>Retirar tu consentimiento en cualquier momento;</li>
-              <li>Optar por no recibir comunicaciones de marketing;</li>
+              <li>Acceder a tu información personal, corregirla o eliminarla.</li>
+              <li>Retirar tu consentimiento en cualquier momento.</li>
+              <li>Optar por no recibir comunicaciones de marketing.</li>
               <li>
-                Solicitar la restricción del procesamiento de tu información;
+                Solicitar que se limite el tratamiento de tu información.
               </li>
-              <li>Solicitar la portabilidad de los datos.</li>
+              <li>Solicitar la portabilidad de tus datos.</li>
             </ul>
             <p>
               Para ejercer estos derechos, contáctanos por los medios indicados
@@ -347,7 +348,7 @@ export default function PrivacyPolicy() {
                   href="/es/contact"
                   className="text-accent hover:underline"
                 >
-                  Contáctanos
+                  Abrir el formulario de contacto
                 </Link>
               </li>
             </ul>

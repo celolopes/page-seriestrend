@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="pt-28 pb-16 min-h-screen">
+    <main lang="en" className="pt-28 pb-16 min-h-screen">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white shadow-sm p-8 rounded-lg text-gray-800">
           <Link
@@ -50,9 +50,8 @@ export default function PrivacyPolicy() {
               Information We Collect
             </h2>
             <p>
-              To provide a better experience while using our App, we may collect
-              certain personally identifiable information, including but not
-              limited to:
+              To improve your experience with the App, we may collect the
+              following types of information, among others.
             </p>
             <h3 className="text-xl font-semibold mt-6 mb-3">
               Account Information
@@ -144,7 +143,7 @@ export default function PrivacyPolicy() {
               SeriesTrend’s hidden app data. After deletion, those copies are
               no longer available to restore. See{" "}
               <a
-                href="https://support.google.com/drive/answer/6374270?hl=en-419"
+                href="https://support.google.com/drive/answer/6374270?hl=en"
                 className="text-accent underline"
               >
                 Google Drive Help
@@ -205,8 +204,8 @@ export default function PrivacyPolicy() {
             </h3>
             <p>
               We may share your information with third-party companies and
-              individuals that help us provide, maintain, and improve the App
-              (such as hosting providers, data analysis, and customer service).
+              individuals that help us provide, maintain, and improve the App,
+              such as providers of hosting, data analysis, and customer support.
               These partners are subject to contractual obligations of
               confidentiality and security.
             </p>
@@ -252,15 +251,15 @@ export default function PrivacyPolicy() {
               We may use third-party services for advertising and data analysis,
               such as Google Analytics and advertising tools. These services may
               collect information sent by your device, including pages visited
-              and interactions within the App. For more information about how
-              Google collects and processes data, visit:{" "}
+              and interactions within the App. To learn how Google collects
+              and processes data, see{" "}
               <a
                 href="https://policies.google.com/privacy"
                 className="text-accent hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://policies.google.com/privacy
+                Google’s Privacy Policy
               </a>
               .
             </p>
@@ -269,8 +268,8 @@ export default function PrivacyPolicy() {
               Children&apos;s Privacy
             </h2>
             <p>
-              Our App is not directed to individuals under 13 years of age. We
-              do not knowingly collect personally identifiable information from
+              Our App is not directed at anyone under 13 years of age. We
+              do not intentionally collect personally identifiable information from
               children under 13. If you are a parent or guardian and know that
               your child has provided us with personal information, please
               contact us so we can take necessary action.
@@ -333,7 +332,7 @@ export default function PrivacyPolicy() {
                   href="/en/contact"
                   className="text-accent hover:underline"
                 >
-                  seriestrend.vercel.app/en/contact
+                  Open the contact form
                 </Link>
               </li>
             </ul>
