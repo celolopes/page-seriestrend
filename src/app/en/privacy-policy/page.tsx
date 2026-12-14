@@ -33,8 +33,8 @@ export default function PrivacyPolicy() {
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">Introduction</h2>
             <p>
-              SeriesTrend ("us", "we", or "our") is committed to protecting the
-              privacy of SeriesTrend application ("App") users. This Privacy
+              SeriesTrend (&quot;us&quot;, &quot;we&quot;, or &quot;our&quot;) is committed to protecting the
+              privacy of SeriesTrend application (&quot;App&quot;) users. This Privacy
               Policy explains how we collect, use, disclose, and safeguard your
               information when you use our App.
             </p>
@@ -266,7 +266,7 @@ export default function PrivacyPolicy() {
             </p>
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">
-              Children's Privacy
+              Children&apos;s Privacy
             </h2>
             <p>
               Our App is not directed to individuals under 13 years of age. We

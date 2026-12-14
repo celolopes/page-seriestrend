@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { SITE_ORIGIN } from "@/lib/site-seo";
 import "./globals.css";
+
+const googleAnalyticsId = "G-N7JSFYHCBC";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
@@ -69,22 +72,15 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       </head>
       <body>
-        {/* Google tag (gtag.js) - Adicionado para Google Analytics */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-N7JSFYHCBC"
-        ></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
+        <Script id="google-analytics-init">
+          {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-N7JSFYHCBC');
-          `,
-          }}
-        />
-        {/* Fim Google tag (gtag.js) */}
+            gtag('config', '${googleAnalyticsId}');
+          `}
+        </Script>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`} />
         {children}
       </body>
     </html>

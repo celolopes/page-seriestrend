@@ -38,7 +38,7 @@ export default function TermsOfService() {
             </h2>
             <p>
               By downloading, installing, or using the SeriesTrend application
-              ("Application"), you agree to be bound by these Terms of Use. If
+              (&quot;Application&quot;), you agree to be bound by these Terms of Use. If
               you do not agree with any part of these terms, you may not access
               or use our Application.
             </p>
@@ -107,7 +107,7 @@ export default function TermsOfService() {
               If you choose to authenticate or connect your Trakt.tv account to
               the Application, certain social and community features of
               SeriesTrend may depend on identifying that account with the
-              Application's official community on Trakt.tv.
+              Application&apos;s official community on Trakt.tv.
             </p>
             <p>
               To enable such features, upon completion of the authentication or
@@ -157,7 +157,7 @@ export default function TermsOfService() {
             <p>
               The Application may allow you to post, link, store, share, or
               otherwise make available certain information, text, graphics,
-              videos, or other materials ("User Content"). You are responsible
+              videos, or other materials (&quot;User Content&quot;). You are responsible
               for any User Content you provide.
             </p>
             <p>
@@ -196,7 +196,7 @@ export default function TermsOfService() {
               8. Disclaimer of Warranties
             </h2>
             <p>
-              The Application is provided "as is" and "as available," without
+              The Application is provided &quot;as is&quot; and &quot;as available,&quot; without
               warranties of any kind, express or implied. We do not guarantee
               that the Application will function without interruption or be
               error-free, that defects will be corrected, or that the
@@ -237,7 +237,7 @@ export default function TermsOfService() {
               its licensors and licensees, employees, contractors, agents,
               suppliers, and successors from any claims, damages, liabilities,
               costs, or debt, and expenses (including but not limited to
-              attorney's fees) arising from:
+              attorney&apos;s fees) arising from:
             </p>
             <ul className="list-disc pl-5 mt-2 mb-4 space-y-2">
               <li>Your use of and access to the Application;</li>

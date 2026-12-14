@@ -38,7 +38,7 @@ export default function TermsOfService() {
             </h2>
             <p>
               Ao baixar, instalar ou usar o aplicativo SeriesTrend
-              ("Aplicativo"), você concorda em ficar vinculado a estes Termos de
+              (&quot;Aplicativo&quot;), você concorda em ficar vinculado a estes Termos de
               Uso. Se você não concordar com qualquer parte destes termos, não
               poderá acessar ou usar nosso Aplicativo.
             </p>
@@ -164,7 +164,7 @@ export default function TermsOfService() {
             <p>
               O Aplicativo pode permitir que você publique, vincule, armazene,
               compartilhe ou disponibilize certas informações, textos, gráficos,
-              vídeos ou outros materiais ("Conteúdo do Usuário"). Você é
+              vídeos ou outros materiais (&quot;Conteúdo do Usuário&quot;). Você é
               responsável por qualquer Conteúdo do Usuário que fornecer.
             </p>
             <p>
@@ -203,7 +203,7 @@ export default function TermsOfService() {
               8. Isenção de Garantias
             </h2>
             <p>
-              O Aplicativo é fornecido "como está" e "conforme disponível", sem
+              O Aplicativo é fornecido &quot;como está&quot; e &quot;conforme disponível&quot;, sem
               garantias de qualquer tipo, expressas ou implícitas. Não
               garantimos que o Aplicativo funcionará sem interrupções ou estará
               livre de erros, que os defeitos serão corrigidos ou que o

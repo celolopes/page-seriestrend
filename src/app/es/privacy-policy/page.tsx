@@ -34,8 +34,8 @@ export default function PrivacyPolicy() {
 
             <h2 className="text-2xl font-semibold mt-8 mb-4">Introducción</h2>
             <p>
-              SeriesTrend ("nosotros") se compromete a proteger la privacidad de
-              los usuarios de la aplicación SeriesTrend ("App"). Esta Política
+              SeriesTrend (&quot;nosotros&quot;) se compromete a proteger la privacidad de
+              los usuarios de la aplicación SeriesTrend (&quot;App&quot;). Esta Política
               de Privacidad explica cómo recopilamos, usamos, divulgamos y
               protegemos tu información cuando usas nuestra App.
             </p>
