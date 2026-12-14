@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_ORIGIN } from "@/lib/site-seo";
-import { Inter } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),

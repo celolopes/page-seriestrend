@@ -1,144 +1,37 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-import { CheckCircle2, Smartphone } from "lucide-react";
 
-const Download = () => {
-  const { language, translations } = useLanguage();
-  const t = translations.download;
-
-  // Lista de recursos disponíveis no aplicativo com base no idioma
-  const features = t.features || [];
-
-  // Textos para componentes específicos
-  const deviceRequirements = t.deviceRequirements;
-  const appFeatureTitle = t.appFeatureTitle;
-
+export function StoreLinks() {
+  const { translations: t, language } = useLanguage();
+  const country = language === "pt-BR" ? "br/" : "";
   return (
-    <section
-      id="download"
-      className="py-24 relative overflow-hidden"
-    >
-      {/* Background Gradients */}
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-app-dark to-black -z-20" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[500px] bg-primary/10 rounded-full blur-[100px] -z-10" />
+    <div className="stores">
+      <a href={`https://apps.apple.com/${country}app/seriestrend/id6746804882`}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.05 12.54c.03 3.56 3.12 4.75 3.16 4.76-.03.09-.49 1.69-1.62 3.34-.98 1.43-1.99 2.85-3.59 2.88-1.57.03-2.08-.93-3.88-.93-1.79 0-2.36.9-3.85.96-1.55.06-2.73-1.54-3.72-2.97C1.53 17.66 0 12.34 2.08 8.74c1.03-1.79 2.88-2.91 4.89-2.94 1.53-.03 2.97 1.02 3.89 1.02.94 0 2.68-1.27 4.53-1.08.77.03 2.94.31 4.34 2.36-.11.07-2.71 1.59-2.68 4.44ZM14.1 3.8c.83-1 1.4-2.37 1.25-3.75-1.19.05-2.64.79-3.49 1.78-.76.88-1.44 2.28-1.26 3.63 1.33.11 2.68-.67 3.5-1.66Z" />
+        </svg>
+        <span><small>{t.apple}</small><span translate="no">App Store</span></span>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.celolopes.seriestrend">
+        <svg aria-hidden="true" viewBox="0 0 28 30">
+          <path d="M1 1Q0 1.5 0 3v24q0 1.3 1 2l14-14Z" fill="#40bcff" />
+          <path d="M1 1q1-.8 2.8.2L20 10.4 15 15Z" fill="#37d189" />
+          <path d="m15 15 5-4.6 6 3.3q2 1.3 0 2.6l-6 3.3Z" fill="#ffc52d" />
+          <path d="M1 29q1 .8 2.8-.2L20 19.6 15 15Z" fill="#ff485b" />
+        </svg>
+        <span><small>{t.google}</small><span translate="no">Google Play</span></span>
+      </a>
+    </div>
+  );
+}
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          
-          {/* Text Content */}
-          <motion.div
-            className="w-full lg:w-1/2"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
-              {t.titlePre} <span className="text-primary">SeriesTrend</span>{" "}
-              {t.titlePost}
-            </h2>
-            
-            <p className="text-lg text-gray-400 mb-8 leading-relaxed">
-              {t.subtitle}
-            </p>
-
-            <div className="glass-card p-8 rounded-2xl border border-white/10 mb-8">
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <Smartphone className="text-primary" />
-                {appFeatureTitle}
-              </h3>
-              <ul className="space-y-4">
-                {features.map((item: string, index: number) => (
-                  <li key={index} className="flex items-start gap-3 text-gray-300">
-                    <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <motion.a
-                href="https://play.google.com/store/apps/details?id=com.celolopes.seriestrend"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex-1"
-              >
-                <div className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-2 transition-colors">
-                  <Image
-                    src="/images/google-play-badge.png"
-                    alt={t.googlePlay}
-                    width={200}
-                    height={60}
-                    className="w-full h-auto"
-                  />
-                </div>
-              </motion.a>
-
-              <motion.a
-                href="https://apps.apple.com/br/app/seriestrend/id6746804882"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex-1"
-              >
-                <div className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-2 transition-colors">
-                  <Image
-                    src="/images/app-store-badge.png"
-                    alt={t.appStore}
-                    width={200}
-                    height={60}
-                    className="w-full h-auto"
-                  />
-                </div>
-              </motion.a>
-            </div>
-            
-            <p className="text-gray-500 text-sm mt-4 text-center sm:text-left">
-              {deviceRequirements}
-            </p>
-          </motion.div>
-
-          {/* Phone Mockup */}
-          <motion.div
-            className="w-full lg:w-1/2 flex justify-center lg:justify-end"
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary to-secondary opacity-20 blur-[80px] rounded-full" />
-              <Image
-                src="/images/screenshot-1.png"
-                alt="SeriesTrend App Download"
-                width={320}
-                height={640}
-                className="relative z-10 drop-shadow-2xl rounded-[2.5rem] border-8 border-gray-900/50"
-              />
-              
-              {/* Floating Badge */}
-              <motion.div
-                className="absolute -bottom-8 -left-8 glass p-4 rounded-2xl border border-white/10 shadow-xl z-20"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <p className="text-primary font-bold text-2xl">100%</p>
-                <p className="text-white text-sm">{t.freeBadge}</p>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+export default function Download() {
+  const { translations: t } = useLanguage();
+  return (
+    <section id="download" className="download">
+      <h2>{t.start}</h2>
+      <StoreLinks />
     </section>
   );
-};
-
-export default Download;
+}
