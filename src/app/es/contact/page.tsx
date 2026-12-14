@@ -1,5 +1,6 @@
 import React from "react";
 import { pageAlternates } from "@/lib/site-seo";
+import { contactAddress, contactEnabled, contactLimits } from "@/lib/contact";
 import ContactForm from "@/components/ContactForm";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -30,12 +31,11 @@ export default function Contact() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="bg-white text-gray-900 shadow-sm p-8 rounded-lg">
               <h2 className="text-2xl font-semibold mb-6">Escríbenos</h2>
-              <p className="text-gray-600 mb-8">
-                Completa el formulario para abrir un borrador en tu aplicación
-                de correo. Revisa el mensaje y envíalo desde allí.
-              </p>
-
-              <ContactForm>
+              <ContactForm
+                language="es"
+                enabled={contactEnabled}
+                address={contactAddress}
+              >
                 <div>
                   <label
                     htmlFor="name"
@@ -47,6 +47,7 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
+                    maxLength={contactLimits.name}
                     autoComplete="name"
                     className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                     placeholder="Tu nombre completo"
@@ -65,6 +66,7 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
+                    maxLength={contactLimits.email}
                     autoComplete="email"
                     className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                     placeholder="Tu correo para la respuesta"
@@ -104,19 +106,13 @@ export default function Contact() {
                   <textarea
                     id="message"
                     name="message"
+                    maxLength={contactLimits.message}
                     rows={5}
                     className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                     placeholder="Escribe tu mensaje aquí..."
                     required
                   ></textarea>
                 </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-gradient-to-r from-accent to-accent-dark hover:from-accent-dark hover:to-accent-dark text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-                >
-                  Abrir borrador
-                </button>
               </ContactForm>
             </div>
 
@@ -130,12 +126,9 @@ export default function Contact() {
                   <h3 className="text-lg font-medium mb-2">
                     Correo electrónico
                   </h3>
-                  <a
-                    href="mailto:seriestrend.app@gmail.com"
-                    className="text-accent hover:underline"
-                  >
-                    seriestrend.app@gmail.com
-                  </a>
+                  <span className="text-accent break-all select-all">
+                    {contactAddress}
+                  </span>
                 </div>
 
                 <div>

@@ -21,8 +21,7 @@ async function contact(path) {
 
 test("Contact pages share the support address, topics and required fields", async () => {
   const original = await contact("/contato");
-  const recipient = original.links.find((link) => link.startsWith("mailto:"));
-  assert.ok(recipient);
+  const recipient = "seriestrend.app@gmail.com";
   assert.deepEqual(original.topics, ["", "support", "suggestion", "feedback", "partnership", "other"]);
 
   for (const [path, home, lang, responseTime] of [
@@ -37,17 +36,50 @@ test("Contact pages share the support address, topics and required fields", asyn
     assert.deepEqual(page.topics, original.topics, path);
     assert.ok(page.html.includes(`lang="${lang}"`), path);
     assert.ok(page.text.includes(responseTime), path);
-    assert.ok(page.text.includes(recipient.slice("mailto:".length)), path);
-    assert.ok(page.form.includes(`action="${recipient}"`), path);
+    assert.ok(page.text.includes(recipient), path);
+    assert.doesNotMatch(page.html, /mailto:|rascunho|email draft|borrador|草稿/i, path);
+    assert.ok(page.form.includes('action="/api/contact"'), path);
     assert.match(page.form, /method="post"/i, path);
     assert.match(page.form, /type="email"/, path);
     const fields = page.form.match(/<(?:input|select|textarea)\b[^>]*>/g);
-    assert.equal(fields.length, 4, path);
+    assert.equal(fields.length, 5, path);
+    assert.ok(fields.some((tag) => tag.includes('name="website"') && tag.includes("hidden")), path);
     for (const key of ["name", "email", "subject", "message"]) {
       const field = fields.find((tag) => tag.includes(`name="${key}"`));
       assert.ok(field?.includes(`id="${key}"`), path);
       assert.match(field, /\brequired\b/, path);
+      if (key !== "subject") assert.match(field, /maxlength="\d+"/i, path);
       assert.ok(page.form.includes(`for="${key}"`), path);
     }
+  }
+});
+
+test("The contact API rejects invalid submissions before sending email", async () => {
+  const url = host + "/api/contact";
+  assert.equal((await fetch(url)).status, 405);
+  const input = {
+    name: "Ana", email: "ana@example.org", subject: "support",
+    message: "Mensagem de teste", language: "pt-BR", website: "",
+  };
+  for (const [status, body, headers] of [
+    [415, "not JSON", { "content-type": "text/plain" }],
+    [403, "{}", { "sec-fetch-site": "cross-site" }],
+    [413, "x".repeat(33000)],
+    [400, "{"],
+    [400, "null"],
+    ...[
+      { name: "   " }, { name: "Ana\r\nBcc: foo@example.org" },
+      { email: "ana@example.org,foo@example.org" }, { email: "a@x.com\nBcc: foo@example.org" },
+      { subject: "toString" }, { language: "__proto__" }, { message: " " },
+      { message: "x".repeat(5001) }, { website: "spam" }, { to: "foo@example.org" },
+    ].map((fields) => [400, JSON.stringify({ ...input, ...fields })]),
+  ]) {
+    const result = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body,
+    });
+    assert.equal(result.status, status, body.slice(0, 160));
+    assert.deepEqual(await result.json(), { ok: false });
   }
 });

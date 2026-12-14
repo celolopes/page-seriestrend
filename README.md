@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact forms
+
+The four contact pages post to `/api/contact`. The server uses Gmail SMTP
+with `seriestrend.app@gmail.com` as both sender and recipient. The visitor's
+address is used for replies only.
+
+Set `CONTACT_GMAIL_APP_PASSWORD` to a Google app password for this mailbox in
+Vercel's Production environment and redeploy. Keep the secret server-side.
+Without it, the static pages offer to copy the message and the API returns
+503 for valid submissions. Use a local build without credentials for tests.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
