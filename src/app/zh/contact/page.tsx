@@ -1,17 +1,18 @@
 import React from "react";
 import { pageAlternates } from "@/lib/site-seo";
+import ContactForm from "@/components/ContactForm";
 import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: pageAlternates("contact", "zh-Hant"),
   title: "聯絡我們 | SeriesTrend",
-  description: "聯絡 SeriesTrend 團隊以獲得支援、提問或建議",
+  description: "如需支援、詢問問題或提出建議，請聯絡 SeriesTrend 團隊。",
 };
 
 export default function Contact() {
   return (
-    <main className="pt-28 pb-16 min-h-screen">
+    <main lang="zh-Hant" className="pt-28 pb-16 min-h-screen">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <Link
@@ -22,17 +23,17 @@ export default function Contact() {
           </Link>
 
           <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center">
-            <span className="text-accent">聯絡</span> 我們
+            <span className="text-accent">聯絡</span>我們
           </h1>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="bg-white shadow-sm p-8 rounded-lg">
-              <h2 className="text-2xl font-semibold mb-6">聯絡方式</h2>
+            <div className="bg-white text-gray-900 shadow-sm p-8 rounded-lg">
+              <h2 className="text-2xl font-semibold mb-6">寫信給我們</h2>
               <p className="text-gray-600 mb-8">
-                請填寫下方表單，我們會盡快回覆您。
+                填寫表單後，系統會在您的電子郵件應用程式中開啟草稿。請在該應用程式中確認內容並寄出。
               </p>
 
-              <form className="space-y-6">
+              <ContactForm>
                 <div>
                   <label
                     htmlFor="name"
@@ -44,6 +45,7 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                     placeholder="您的全名"
                     required
@@ -61,8 +63,9 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
                     className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-                    placeholder="seriestrend.app@gmail.com"
+                    placeholder="接收回覆的電子郵件地址"
                     required
                   />
                 </div>
@@ -110,9 +113,9 @@ export default function Contact() {
                   type="submit"
                   className="w-full bg-gradient-to-r from-accent to-accent-dark hover:from-accent-dark hover:to-accent-dark text-white font-semibold py-3 px-6 rounded-lg transition-colors"
                 >
-                  送出訊息
+                  開啟郵件草稿
                 </button>
-              </form>
+              </ContactForm>
             </div>
 
             <div className="bg-app-dark text-white shadow-sm p-8 rounded-lg">
@@ -160,7 +163,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-medium mb-2">辦公時間</h3>
+                  <h3 className="text-lg font-medium mb-2">服務時間</h3>
                   <p className="text-gray-300">
                     週一至週五：上午 9 點至下午 6 點 <br />
                     週六：上午 9 點至下午 1 點 <br />
@@ -171,7 +174,7 @@ export default function Contact() {
                 <div>
                   <h3 className="text-lg font-medium mb-2">回覆時間</h3>
                   <p className="text-gray-300">
-                    我們團隊會在 24 小時內回覆您的需求。
+                    我們的團隊會在 24 個工作小時內回覆您的請求。
                   </p>
                 </div>
               </div>

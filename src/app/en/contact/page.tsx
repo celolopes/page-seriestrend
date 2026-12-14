@@ -1,5 +1,6 @@
 import React from "react";
 import { pageAlternates } from "@/lib/site-seo";
+import ContactForm from "@/components/ContactForm";
 import Link from "next/link";
 import { Metadata } from "next";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <main className="pt-28 pb-16 min-h-screen">
+    <main lang="en" className="pt-28 pb-16 min-h-screen">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <Link
@@ -27,14 +28,14 @@ export default function Contact() {
           </h1>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="bg-white shadow-sm p-8 rounded-lg">
+            <div className="bg-white text-gray-900 shadow-sm p-8 rounded-lg">
               <h2 className="text-2xl font-semibold mb-6">Get in Touch</h2>
               <p className="text-gray-600 mb-8">
-                Fill out the form below and we&apos;ll get back to you as soon as
-                possible.
+                Fill out the form to open a draft in your email app. Review
+                and send the message there.
               </p>
 
-              <form className="space-y-6">
+              <ContactForm>
                 <div>
                   <label
                     htmlFor="name"
@@ -46,6 +47,7 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                     placeholder="Your full name"
                     required
@@ -63,8 +65,9 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
                     className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-                    placeholder="seriestrend.app@gmail.com"
+                    placeholder="Your email for replies"
                     required
                   />
                 </div>
@@ -112,9 +115,9 @@ export default function Contact() {
                   type="submit"
                   className="w-full bg-gradient-to-r from-accent to-accent-dark hover:from-accent-dark hover:to-accent-dark text-white font-semibold py-3 px-6 rounded-lg transition-colors"
                 >
-                  Send Message
+                  Open email draft
                 </button>
-              </form>
+              </ContactForm>
             </div>
 
             <div className="bg-app-dark text-white shadow-sm p-8 rounded-lg">
@@ -164,11 +167,11 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-medium mb-2">Office Hours</h3>
+                  <h3 className="text-lg font-medium mb-2">Support Hours</h3>
                   <p className="text-gray-300">
-                    Monday to Friday: 9am to 6pm <br />
-                    Saturday: 9am to 1pm <br />
-                    Sunday: Closed
+                    Monday to Friday, 9 AM to 6 PM <br />
+                    Saturday, 9 AM to 1 PM <br />
+                    Closed on Sundays
                   </p>
                 </div>
 
