@@ -21,24 +21,11 @@
 }
 .contact :is(a, button, summary):focus-visible { outline: 3px solid #ffb372; outline-offset: 4px; }
 .contact svg { flex-shrink: 0; stroke-width: 1.8; }
-.contact :is(header, footer, .contact-brand, .contact-back, summary, .contact-email, .contact-social) {
+.contact :is(footer, summary, .contact-email, .contact-social) {
   display: flex;
   align-items: center;
 }
-.contact header { min-height: clamp(84px, 11svh, 112px); justify-content: space-between; }
-.contact-brand { gap: 9px; font-size: 1.55rem; font-weight: 760; letter-spacing: -.055em; }
-.contact-brand span span, .contact-intro h1 span { color: var(--orange); }
-.contact-back {
-  gap: 9px;
-  padding-inline: 17px;
-  min-height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 40px;
-  background: #ffffff05;
-  font-size: .88rem;
-  font-weight: 550;
-}
-.contact-back:hover { background: #ffffff10; border-color: #ffffff50; }
+.contact-intro h1 span { color: var(--orange); }
 
 /* Anchor the figure on the ridge beneath the introduction, independent of the viewport width. */
 .contact-landscape, .contact-landscape::before, .contact-landscape::after {
@@ -241,10 +228,6 @@
 }
 @media (max-width: 560px) {
   .contact :is(header, .contact-layout, footer) { width: calc(100% - 36px); }
-  .contact header { min-height: 70px; }
-  .contact-brand { gap: 6px; font-size: 1.2rem; }
-  .contact-brand img { width: 35px; }
-  .contact-back { font-size: .8rem; gap: 6px; padding-inline: 0; background: transparent; border: 0; }
   .contact-landscape { height: 440px; }
   .contact-landscape::before { left: 76%; top: -50px; bottom: 50px; }
   .contact-intro { min-height: 202px; }
@@ -259,7 +242,6 @@
   .contact-social { margin: auto; flex-basis: 100%; justify-content: center; }
 }
 @media (max-width: 360px) {
-  .contact-brand { font-size: 1.07rem; }
   .contact h2 { font-size: 1.31rem; }
   .contact form { padding-inline: 16px; }
   .contact-control:has(select) > svg:first-child { display: none; }

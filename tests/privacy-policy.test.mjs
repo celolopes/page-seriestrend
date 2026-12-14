@@ -10,14 +10,16 @@ async function policy(prefix) {
   const html = (await response.text()).match(/<main\b.*?<\/main>/s)?.[0];
   assert.ok(html, path);
   const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-  const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+  const article = html.match(/<article\b.*?<\/article>/s)?.[0];
+  assert.ok(article, path);
+  const links = [...article.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
   return {
     html,
     text,
     links,
     date: html.match(/<time dateTime="([^"]+)"/i)?.[1],
     email: text.match(/[\w.+-]+@[\w.-]+\.[a-z]+/i)?.[0],
-    blocks: [...html.matchAll(/<(h2|h3|p|ul|li)\b/g)].map((match) => match[1]),
+    blocks: [...article.matchAll(/<(h2|h3|p|ul|li)\b/g)].map((match) => match[1]),
   };
 }
 
@@ -39,8 +41,8 @@ test("Translated privacy policies follow the Portuguese policy and use local lin
     assert.equal(page.email, original.email, prefix);
     assert.ok(page.html.includes(`lang="${lang}"`), prefix);
     assert.equal(page.html.match(/id="google-drive-backup"/g)?.length, 1, prefix);
+    assert.ok(page.html.includes(`href="${prefix}"`), prefix);
     assert.deepEqual(page.links, [
-      prefix,
       `https://support.google.com/drive/answer/6374270?hl=${helpLocale}`,
       "https://myaccount.google.com/connections",
       "https://policies.google.com/privacy",

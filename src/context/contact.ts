@@ -1,7 +1,6 @@
 import type { Language } from "./content";
 
 const pt = {
-  back: "Voltar ao início",
   title: "Fale com a gente",
   intro: "Tem uma dúvida, uma sugestão ou uma proposta de parceria? Escreva para a equipe do SeriesTrend.",
   hours: "Horário de atendimento",
@@ -21,7 +20,6 @@ const pt = {
 export const contactContent: Record<Language, typeof pt> = {
   "pt-BR": pt,
   en: {
-    back: "Back to home",
     title: "Get in touch",
     intro: "Have a question about the app, an idea or a partnership proposal? Send the SeriesTrend team a message.",
     hours: "Support hours",
@@ -38,7 +36,6 @@ export const contactContent: Record<Language, typeof pt> = {
     reply: "We reply by email within 24 business hours.",
   },
   es: {
-    back: "Volver al inicio",
     title: "Hablemos",
     intro: "¿Tienes una duda sobre la app, una sugerencia o una propuesta de colaboración? Escribe al equipo de SeriesTrend.",
     hours: "Horario de atención",
@@ -55,7 +52,6 @@ export const contactContent: Record<Language, typeof pt> = {
     reply: "Te responderemos por correo en 24 horas hábiles como máximo.",
   },
   zh: {
-    back: "返回首頁",
     title: "聯絡我們",
     intro: "對 App 有疑問、想提供建議或洽談合作嗎？歡迎留言給 SeriesTrend 團隊。",
     hours: "服務時間",

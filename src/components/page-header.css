@@ -1,0 +1,25 @@
+.page-header, .page-brand, .page-back { display: flex; align-items: center; }
+.page-header { min-height: clamp(84px, 11svh, 112px); justify-content: space-between; }
+.page-brand { gap: 9px; font-size: 1.55rem; font-weight: 760; letter-spacing: -.055em; }
+.page-brand span span { color: var(--orange); }
+.page-back {
+  gap: 9px;
+  padding-inline: 17px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: #ffffff05;
+  font-size: .88rem;
+  font-weight: 550;
+}
+.page-back:hover { background: #ffffff10; border-color: #ffffff50; }
+
+@media (max-width: 560px) {
+  .page-header { min-height: 70px; }
+  .page-brand { gap: 6px; font-size: 1.2rem; }
+  .page-brand img { width: 35px; }
+  .page-back { font-size: .8rem; gap: 6px; padding-inline: 0; background: transparent; border: 0; }
+}
+@media (max-width: 360px) {
+  .page-brand { font-size: 1.07rem; }
+}

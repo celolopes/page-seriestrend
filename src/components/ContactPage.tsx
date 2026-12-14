@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import {
-  ArrowLeft, ChevronDown, Clock3, Facebook, Instagram, Mail, Tag, Twitter, UserRound,
+  ChevronDown, Clock3, Facebook, Instagram, Mail, Tag, Twitter, UserRound,
 } from "lucide-react";
 import { content, locales, type Language } from "@/context/content";
 import { contactContent } from "@/context/contact";
 import { contactAddress, contactEnabled, contactLimits } from "@/lib/contact";
 import ContactForm, { ContactEmail } from "./ContactForm";
+import PageHeader from "./PageHeader";
 import "./contact.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -20,15 +20,7 @@ export default function ContactPage({ language }: { language: Language }) {
   return (
     <main className={`contact ${inter.className}`} lang={language === "zh" ? "zh-Hant" : language}>
       <div className="contact-landscape" aria-hidden="true" />
-      <header>
-        <Link className="contact-brand" href={home} translate="no">
-          <Image src="/images/landing/brand.webp" alt="" width={46} height={46} unoptimized />
-          <span>Series<span>Trend</span></span>
-        </Link>
-        <Link className="contact-back" href={home}>
-          <ArrowLeft size={17} aria-hidden="true" />{t.back}
-        </Link>
-      </header>
+      <PageHeader language={language} />
 
       <div className="contact-layout">
         <div className="contact-intro">
