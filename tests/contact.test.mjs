@@ -31,8 +31,15 @@ test("Contact pages share the support address, topics and required fields", asyn
     ["/zh/contact", "/zh", "zh-Hant", "24 個工作小時"],
   ]) {
     const page = path === "/contato" ? original : await contact(path);
-    assert.equal(page.links[0], home, path);
-    assert.deepEqual(page.links.slice(1), original.links.slice(1), path);
+    const base = home === "/" ? "" : home;
+    assert.deepEqual(page.links, [
+      home, home, base + "/privacy-policy", base + "/terms",
+      "https://instagram.com", "https://twitter.com", "https://facebook.com",
+    ], path);
+    assert.equal(page.html.match(/<h1\b/g)?.length, 1, path);
+    assert.match(page.html, /<details>.*?<summary>.*?<li>.*?<li>.*?<li>/s, path);
+    assert.match(page.form, /aria-labelledby="contact-heading"/, path);
+    assert.match(page.form, /aria-describedby="contact-count"/, path);
     assert.deepEqual(page.topics, original.topics, path);
     assert.ok(page.html.includes(`lang="${lang}"`), path);
     assert.ok(page.text.includes(responseTime), path);

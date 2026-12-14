@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { Check, CircleAlert, CircleCheck, Clock3, Copy, LoaderCircle, Mail, Send } from "lucide-react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import type { Language } from "@/context/content";
 
 const labels = {
   "pt-BR": {
-    intro: "Envie sua mensagem por aqui. Vamos responder pelo e-mail informado.",
+    copyEmail: "Copiar e-mail", emailCopied: "E-mail copiado", emailError: "Selecione e copie o e-mail.",
     send: "Enviar mensagem",
     pending: "Enviando…",
     success: "Mensagem enviada. Obrigado pelo contato!",
@@ -18,7 +19,7 @@ const labels = {
     copyError: "Não foi possível copiar. Selecione e copie o texto manualmente.",
   },
   en: {
-    intro: "Send us a message here. We’ll reply to the email address you provide.",
+    copyEmail: "Copy email address", emailCopied: "Email address copied", emailError: "Select and copy the address.",
     send: "Send message",
     pending: "Sending…",
     success: "Message sent. Thanks for getting in touch!",
@@ -31,7 +32,7 @@ const labels = {
     copyError: "Couldn’t copy the message. Select and copy the text manually.",
   },
   es: {
-    intro: "Envíanos tu mensaje desde aquí. Te responderemos al correo que indiques.",
+    copyEmail: "Copiar correo electrónico", emailCopied: "Correo copiado", emailError: "Selecciona y copia el correo.",
     send: "Enviar mensaje",
     pending: "Enviando…",
     success: "Mensaje enviado. ¡Gracias por escribirnos!",
@@ -44,7 +45,7 @@ const labels = {
     copyError: "No se pudo copiar el mensaje. Selecciona y copia el texto manualmente.",
   },
   zh: {
-    intro: "請在這裡留言，我們會回覆至您提供的電子郵件信箱。",
+    copyEmail: "複製電子郵件地址", emailCopied: "已複製電子郵件地址", emailError: "請選取並複製電子郵件地址。",
     send: "傳送訊息",
     pending: "傳送中…",
     success: "訊息已送出，感謝您的來信！",
@@ -63,10 +64,45 @@ type Props = {
   language: Language;
   enabled: boolean;
   address: string;
+  heading: string;
+  reply: string;
+  message: { label: string; placeholder: string; limit: number };
   children: ReactNode;
 };
 
-export default function ContactForm({ language, enabled, address, children }: Props) {
+export function ContactEmail({ address, language }: Pick<Props, "address" | "language">) {
+  const [result, setResult] = useState<"emailCopied" | "emailError" | null>(null);
+  const t = labels[language];
+
+  useEffect(() => {
+    if (!result) return;
+    const timer = setTimeout(() => setResult(null), 3000);
+    return () => clearTimeout(timer);
+  }, [result]);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(address);
+      setResult("emailCopied");
+    } catch {
+      setResult("emailError");
+    }
+  }
+
+  return (
+    <div className="contact-email">
+      <Mail size={19} aria-hidden="true" />
+      <span>{address}</span>
+      <button type="button" onClick={copyEmail} aria-label={t.copyEmail} title={t.copyEmail}>
+        {result === "emailCopied" ? <Check size={17} /> : <Copy size={16} />}
+      </button>
+      <span role="status">{result && t[result]}</span>
+    </div>
+  );
+}
+
+export default function ContactForm({ language, enabled, address, heading, reply, message, children }: Props) {
+  const [length, setLength] = useState(0);
   const copy = labels[language];
   const [status, setStatus] = useState<Status | null>(null);
   const pending = status === "pending";
@@ -113,24 +149,37 @@ export default function ContactForm({ language, enabled, address, children }: Pr
   }
 
   return (
-    <form action="/api/contact" method="post" onSubmit={submit} onChange={() => setStatus(null)}>
-      <p className="text-gray-600 mb-8">
-        {enabled ? copy.intro : <>{copy.offline} <strong className="break-all select-all">{address}</strong></>}
-      </p>
-      <fieldset className="space-y-6 min-w-0" disabled={pending} aria-busy={pending}>
+    <form action="/api/contact" method="post" onSubmit={submit} onChange={() => setStatus(null)}
+      onReset={() => setLength(0)} aria-labelledby="contact-heading">
+      <h2 id="contact-heading">{heading}</h2>
+      {!enabled && (
+        <p className="contact-offline">{copy.offline} <strong>{address}</strong></p>
+      )}
+      <fieldset disabled={pending} aria-busy={pending}>
         {children}
+        <div>
+          <div className="contact-message">
+            <label htmlFor="message">{message.label}</label>
+            <span id="contact-count">{length} / {message.limit}</span>
+          </div>
+          <textarea id="message" name="message" placeholder={message.placeholder} rows={4}
+            maxLength={message.limit} aria-describedby="contact-count" required
+            onChange={(event) => setLength(event.currentTarget.value.length)} />
+        </div>
         <input type="text" name="website" autoComplete="off" tabIndex={-1} hidden />
-        <button
-          type="submit"
-          className="w-full bg-gradient-to-r from-accent to-accent-dark hover:from-accent-dark hover:to-accent-dark text-white font-semibold py-3 px-6 rounded-lg transition-colors disabled:cursor-wait disabled:opacity-70"
-        >
+        <button type="submit" className="contact-submit">
           {pending ? copy.pending : enabled ? copy.send : copy.copy}
+          {pending ? <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            : enabled ? <Send aria-hidden="true" /> : <Copy aria-hidden="true" />}
         </button>
       </fieldset>
-      {status && !pending && (
-        <p role={failed ? "alert" : "status"} className={`mt-4 text-sm ${failed ? "text-red-700" : "text-green-800"}`}>
+      {status && !pending ? (
+        <p role={failed ? "alert" : "status"} className="contact-result">
+          {failed ? <CircleAlert aria-hidden="true" /> : <CircleCheck aria-hidden="true" />}
           {copy[status]}
         </p>
+      ) : (
+        <p className="contact-reply"><Clock3 aria-hidden="true" />{reply}</p>
       )}
     </form>
   );
