@@ -14,7 +14,7 @@ const LAST_UPDATED = "April 8, 2026";
 
 export default function TermsOfService() {
   return (
-    <main className="pt-28 pb-16 min-h-screen">
+    <main lang="en" className="pt-28 pb-16 min-h-screen">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white shadow-sm p-8 rounded-lg text-gray-800">
           <Link
@@ -147,7 +147,7 @@ export default function TermsOfService() {
                 without prior written authorization;
               </li>
               <li>
-                Transfer, sublicense, or transfer your rights under these Terms.
+                Assign, sublicense, or transfer your rights under these Terms.
               </li>
             </ul>
 
@@ -234,17 +234,17 @@ export default function TermsOfService() {
             </h2>
             <p>
               You agree to defend, indemnify, and hold harmless SeriesTrend and
-              its licensors and licensees, employees, contractors, agents,
-              suppliers, and successors from any claims, damages, liabilities,
-              costs, or debt, and expenses (including but not limited to
-              attorney&apos;s fees) arising from:
+              its licensors, licensees, employees, contractors, agents,
+              suppliers, and successors from any claims, damages, obligations,
+              losses, liabilities, costs, debts, and expenses (including but
+              not limited to attorneys’ fees) arising from any of the following.
             </p>
             <ul className="list-disc pl-5 mt-2 mb-4 space-y-2">
-              <li>Your use of and access to the Application;</li>
-              <li>Your violation of these Terms;</li>
+              <li>Your use of and access to the Application.</li>
+              <li>Your violation of these Terms.</li>
               <li>
-                Your violation of any third party rights, including but not
-                limited to, copyright, property, or privacy rights.
+                Your violation of any third-party rights, including but not
+                limited to copyrights, property rights, or privacy rights.
               </li>
             </ul>
 
@@ -267,27 +267,69 @@ export default function TermsOfService() {
               12. Applicable Law
             </h2>
             <p>
-              These Terms shall be governed and construed in accordance with the
-              laws of Brazil, without regard to its conflict of law provisions.
+              These Terms are governed by and interpreted in accordance with the
+              laws of Brazil, without regard to its conflict of laws rules.
+            </p>
+
+            <h2 className="text-2xl font-semibold mt-8 mb-4">
+              13. Dispute Resolution
+            </h2>
+            <p>
+              Any dispute arising out of or relating to these Terms will be
+              resolved through amicable negotiations. If the dispute cannot be
+              resolved amicably, any legal action must be brought before the
+              courts of competent jurisdiction in Brazil.
+            </p>
+
+            <h2 className="text-2xl font-semibold mt-8 mb-4">
+              14. General Provisions
+            </h2>
+            <p>
+              If any provision of these Terms is found to be invalid or
+              unenforceable, it will be modified and interpreted to achieve its
+              purpose to the extent possible. All other provisions will
+              remain in full force and effect.
             </p>
             <p>
               Our failure to enforce any right or provision of these Terms will
-              not be considered a waiver of those rights. If any provision of
-              these Terms is held to be invalid or unenforceable by a court, the
-              remaining provisions of these Terms will remain in effect.
+              not constitute a waiver of that right or provision. A waiver of
+              any right or provision is effective only if it is in writing and
+              signed by an authorized representative of SeriesTrend.
             </p>
-
-            <h2 className="text-2xl font-semibold mt-8 mb-4">13. Contact Us</h2>
             <p>
-              If you have any questions about these Terms, please contact us at{" "}
-              <a
-                href="mailto:contact@seriestrend.com"
+              These Terms, together with the{" "}
+              <Link
+                href="/en/privacy-policy"
                 className="text-accent hover:underline"
               >
-                contact@seriestrend.com
-              </a>
-              .
+                Privacy Policy
+              </Link>
+              , constitute the entire agreement between you and SeriesTrend
+              regarding the Application and supersede all prior and
+              contemporaneous agreements, whether written or oral, concerning
+              the Application.
             </p>
+
+            <h2 className="text-2xl font-semibold mt-8 mb-4">15. Contact Us</h2>
+            <p>
+              If you have any questions about these Terms, you can reach us by
+              email or through our contact form.
+            </p>
+            <ul className="list-none mt-2 mb-4 space-y-2">
+              <li>
+                <a
+                  href="mailto:marcelo.cae@gmail.com"
+                  className="text-accent hover:underline"
+                >
+                  marcelo.cae@gmail.com
+                </a>
+              </li>
+              <li>
+                <Link href="/en/contact" className="text-accent hover:underline">
+                  Contact form
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

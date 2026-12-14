@@ -19,23 +19,40 @@ function sections(html) {
   }));
 }
 
-test("Spanish and Traditional Chinese terms cover all Portuguese sections", async () => {
+function visibleEmail(html) {
+  const text = html.replace(/<[^>]*>/g, " ");
+  return text.match(/[\w.+-]+@[\w.-]+\.[a-z]+/i)?.[0];
+}
+
+test("All translations cover the Portuguese terms and use the same contact email", async () => {
   const original = await terms("");
   const expected = sections(original);
   assert.deepEqual(expected.map(({ number }) => number), Array.from({ length: 15 }, (_, i) => i + 1));
   const date = original.match(/\d{2}\/\d{2}\/\d{4}/)?.[0];
   assert.ok(date);
-  const email = original.match(/[\w.+-]+@[\w.-]+\.[a-z]+/i)?.[0];
+  const email = visibleEmail(original);
   assert.ok(email);
 
-  for (const [prefix, language] of [["/es", "es"], ["/zh", "zh-Hant"]]) {
+  const [day, month, year] = date.split("/");
+  const englishDate = new Date(`${year}-${month}-${day}`).toLocaleDateString("en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
+  const translations = [
+    ["/en", "en", englishDate],
+    ["/es", "es", date],
+    ["/zh", "zh-Hant", `${year}/${month}/${day}`],
+  ];
+  for (const [prefix, language, localDate] of translations) {
     const html = await terms(prefix);
     assert.deepEqual(sections(html), expected, prefix);
     assert.ok(html.includes(`lang="${language}"`), prefix);
-    const localDate = language === "zh-Hant" ? date.split("/").reverse().join("/") : date;
     assert.ok(html.includes(localDate), prefix);
     assert.equal(html.match(/@SeriesTrend/g)?.length, 2, prefix);
-    assert.ok(html.includes(email), prefix);
+    assert.equal(visibleEmail(html), email, prefix);
+    if (language === "en") {
+      assert.ok(html.includes(`href="mailto:${email}"`), prefix);
+    }
     for (const suffix of ["", "/privacy-policy", "/contact"]) {
       assert.ok(html.includes(`href="${prefix}${suffix}"`), prefix + suffix);
     }
